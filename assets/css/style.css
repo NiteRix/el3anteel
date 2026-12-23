@@ -1,0 +1,106 @@
+@font-face { font-family: Caprasimo; src: url(../fonts/caprasimo.woff2) format("woff2"); font-display: swap; }
+@font-face { font-family: "Albert Sans"; src: url(../fonts/albert-sans.woff2) format("woff2"); font-weight: 100 900; font-display: swap; }
+
+/* ---------- Base (Bootstrap variables) ---------- */
+:root {
+    --plum: #3a1230;
+    --beet: #a3174a;
+    --napkin: #f3eef4;
+    --bs-body-font-family: "Albert Sans", sans-serif;
+    --bs-body-color: var(--plum);
+    --bs-body-bg: #fff;
+    --bs-link-color-rgb: 163, 23, 74;
+    --bs-link-hover-color-rgb: 58, 18, 48;
+}
+body { display: flex; flex-direction: column; min-height: 100vh; }
+main { flex: 1; }
+html { scroll-padding-top: 5rem; }
+h1, h2, .navbar-brand { font-family: Caprasimo, serif; line-height: 1.1; text-wrap: balance; }
+h1 { font-size: clamp(2.2rem, 5vw, 3.4rem); margin-bottom: 1rem; }
+h2 { margin-bottom: 1rem; }
+.lead, .row p { max-width: 62ch; }
+.section { padding-block: clamp(2.5rem, 6vw, 5rem); }
+.narrow { max-width: 44rem; }
+.login { max-width: 26rem; }
+:focus-visible { outline: 3px solid var(--beet); outline-offset: 2px; }
+
+.btn { --bs-btn-border-radius: 2rem; }
+.btn-primary {
+    --bs-btn-bg: var(--beet);          --bs-btn-border-color: var(--beet);
+    --bs-btn-hover-bg: var(--plum);    --bs-btn-hover-border-color: var(--plum);
+    --bs-btn-active-bg: var(--plum);   --bs-btn-active-border-color: var(--plum);
+    --bs-btn-padding-x: 1.4rem;
+    --bs-btn-font-weight: 600;
+}
+.form-label { font-weight: 600; }
+.form-control, .form-select { border-color: #8d7a89; }
+
+/* The checked tablecloth. Set --cloth to change its colour. */
+.gingham {
+    --check: color-mix(in srgb, var(--cloth) 50%, transparent);
+    --size: 22px;
+    background:
+        repeating-linear-gradient(90deg, var(--check) 0 var(--size), transparent var(--size) calc(2 * var(--size))),
+        repeating-linear-gradient(0deg, var(--check) 0 var(--size), transparent var(--size) calc(2 * var(--size))),
+        #fff;
+}
+
+/* ---------- Navbar ---------- */
+.navbar { --bs-navbar-brand-color: var(--plum); --bs-navbar-brand-hover-color: var(--beet); background: #fff; border-bottom: 1px solid #e3d9e2; }
+.navbar-brand { font-size: 1.5rem; }
+.navbar .nav-link { font-weight: 600; border-bottom: 3px solid transparent; margin-inline: .4rem; padding-inline: .2rem; }
+.navbar .nav-link:hover { color: var(--beet); }
+.navbar .nav-link.active { color: var(--beet); border-bottom-color: var(--beet); }
+@media (max-width: 767px) { .navbar .nav-link { width: fit-content; } }
+
+/* ---------- Home ---------- */
+.hero { --size: 36px; position: relative; overflow: hidden; display: grid; place-items: center; min-height: min(44rem, 88vh); padding: 4rem 1rem; }
+.hero-card { position: relative; background: #fff; max-width: 30rem; padding: clamp(1.75rem, 4vw, 3rem); text-align: center; box-shadow: 0 10px 30px rgb(58 18 48 / .3); }
+.plate { position: absolute; width: clamp(9rem, 25vw, 22rem); aspect-ratio: 1; border-radius: 50%; border: clamp(8px, 1.2vw, 18px) solid #fff; box-shadow: 0 8px 22px rgb(58 18 48 / .35); }
+.plate-1 { top: -3%;    left: 3%; }
+.plate-2 { bottom: -9%; left: 9%;  width: clamp(8rem, 19vw, 17rem); }
+.plate-3 { top: -8%;    right: 9%; width: clamp(8rem, 19vw, 17rem); }
+.plate-4 { bottom: -6%; right: 3%; }
+@media (max-width: 767px) {
+    .hero { padding-block: 9.5rem; }
+    .plate, .plate-2, .plate-3 { width: 11rem; }
+    .plate-1 { top: -2rem; left: -1.5rem; }
+    .plate-3 { top: -3rem; right: -1.5rem; }
+    .plate-2 { bottom: -3rem; left: -1.5rem; }
+    .plate-4 { bottom: -2rem; right: -1.5rem; }
+}
+.dates li { display: grid; grid-template-columns: 2.75rem 1fr auto; gap: 1rem; align-items: center; padding-block: .6rem; font-size: 1.15rem; }
+.dates a { font-weight: 600; }
+.swatch { --size: 5.5px; height: 2.75rem; border-radius: 50%; }
+
+/* ---------- Menu cards (CSS Grid) ----------
+   Each card spans 7 rows of the parent grid and shares them through subgrid,
+   so the photo, title, four courses and footer line up across cards. */
+.menu-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr));
+    column-gap: 2rem;
+    padding: clamp(1rem, 3vw, 2rem);
+    margin-top: 2rem;
+    background: var(--napkin);
+}
+.menu-card { display: grid; grid-row: span 7; grid-template-rows: subgrid; row-gap: 1.1rem; margin-block: 1rem; }
+
+/* ---------- Chefs ---------- */
+.chef { margin-top: 1rem; padding-block: 1.5rem; }
+.chef:nth-of-type(even) > :first-child { order: 0; }
+.chef-photo { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+@media (min-width: 768px) { .chef:nth-of-type(even) > :first-child { order: 2; } }
+
+/* ---------- Photos ---------- */
+.photo-grid { columns: 3 17rem; column-gap: 1.5rem; margin-top: 2rem; }
+.photo-grid figure { break-inside: avoid; margin: 0 0 1.5rem; }
+.photo-grid img { width: 100%; height: auto; display: block; }
+.photo-grid figcaption { padding-top: .4rem; }
+
+/* ---------- Admin ---------- */
+.seats-taken { display: grid; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); gap: .4rem 1.5rem; }
+.notes { min-width: 11rem; max-width: 18rem; overflow-wrap: anywhere; }
+
+footer.py-4 { background: var(--plum); color: #fff; }
+footer.py-4 a { color: #fff; }
